@@ -1,22 +1,67 @@
-# Read-Time AI Estimator
+# Read Time AI Estimator: Reading Time Calculator, Honest Limits
 
-A UX Enhancement Chrome Extension that calculates the exact reading time of any article based on your personal reading speed and the AI-analyzed complexity of the text.
+A Manifest V3 Chrome extension sketch: a badge estimates article minutes from your typed reading speed and a model judged complexity multiplier, with a green scroll progress bar. The idea is friendly. The measurement is not finished yet.
 
-## Features
-- **Dynamic WPM:** Set your base Words Per Minute in the extension options.
-- **Complexity Analysis:** Uses the LLM to sample the article and assign a complexity multiplier. Dense academic papers will correctly show a longer read time than a simple blog post of the same word count.
-- **Scroll Progress:** Injects a sleek, non-intrusive progress bar at the top of the viewport that tracks how far you've scrolled.
+Write-up with honest limits: https://muhammadrauf.com/read-time-ai-estimator-reading-time-calculator/
 
-## Setup & Installation
-1. Clone this repository.
-2. Open Chrome and go to `chrome://extensions/`.
-3. Enable "Developer mode" in the top right.
-4. Click "Load unpacked" and select this project directory.
-5. Enter your OpenAI API Key and base WPM in the extension popup.
+## Honest scope first
 
-## Usage
-- Go to any long-form article or blog post.
-- A green progress bar will appear at the top of the screen.
-- A small badge will tell you the estimated read time, adjusted for text complexity!
+This is an educational sketch, not an exact reading promise. Read this before trusting the badge or storing a key.
 
-> **White-Hat Educational Disclaimer:** This extension is for educational and productivity purposes only. All code is ethical and complies with GitHub's TOS.
+- Word count is the whole page body: navigation, sidebar, comments, related cards, and footer count as reading. Images, charts, and collapsed text count as nothing.
+- The word pattern is basic Latin word characters, so hyphenated words split, numbers count, and Urdu, Arabic, Chinese, or Japanese text is undercounted.
+- Complexity sample is the opening paragraphs up to about fifteen hundred characters. When an article element wraps paragraphs, opening text enters twice. Middle and ending are never sampled.
+- Every page over three hundred counted words sends its sample to a chat model automatically when a key is stored. No per site choice, preview, exclusion list, cache, timeout, or spending cap. Reloads pay again.
+- No key, provider error, or nonsense reply silently becomes multiplier one. The badge does not say difficulty was skipped.
+- Page text is untrusted prompt input. A hostile paragraph can steer the multiplier, which is clamped between a half and two.
+- Progress bar measures the full document, not the article. Remaining minutes never update. Estimate runs once after load, dynamic and infinite scroll pages go stale.
+- Badge sits fixed at maximum stacking order with no close control.
+- Personal speed is one typed WPM number, never calibrated. Popup limits are not enforced in code, absurd or negative values can be stored.
+- Key is stored in plain local storage and filled back into the popup. Saving empty still says Saved. No validation, test, or delete control.
+- All urls host access, plus active tab and scripting permissions the code never uses. Hardcoded older model, dummy icon file, no tests.
+
+## What is genuinely good
+
+- Difficulty and personal speed are the right inputs for an estimate.
+- Multiplier is clamped, nonsense replies fall back safely, short pages are left alone.
+- Scroll updates are throttled with animation frames, badge injects once.
+
+## Installation
+
+```bash
+git clone https://github.com/muhammadrauf786/Read-Time-AI-Estimator.git
+cd Read-Time-AI-Estimator
+# Open the extensions page in Chrome, enable Developer mode,
+# choose Load unpacked, select this folder, then set key and speed in the popup.
+```
+
+## Configuration
+
+The popup stores your model provider key and base WPM in local extension storage. Use a restricted key with a spending cap. Never commit a real key, and do not browse internal, medical, legal, or client pages with a key stored until per site choice, preview, and cache exist.
+
+## Testing
+
+No tests exist in this repository. News template, paywall, internal page, non Latin text, hostile sample, dynamic page, and missing key cases are unverified by automation.
+
+No browser, extension, dependency, or model was run in the 27 December 2026 check. This README is based on a static trace of the committed source.
+
+## Build order
+
+1. Extract the article body and count only that.
+2. Sample opening, middle, and closing once each, no nested duplication.
+3. Local readability signal, honest range instead of exact minute.
+4. Per site consent, sample preview, cache by content hash, spending cap.
+5. Label skipped difficulty, article progress, remaining minutes, dynamic recount.
+6. Speed calibration test, validated WPM, key handling like a secret, close control, real icon, tests.
+
+## Disclaimer
+
+Opening page text leaves your browser automatically on long pages when a key is stored. Do not use this sketch on sensitive pages until consent, preview, and exclusion controls are in place.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Measurement honesty and consent come before wider automation.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
